@@ -1,0 +1,300 @@
+.container {
+  padding: 24rpx;
+  padding-bottom: 48rpx;
+}
+
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+
+.placeholder {
+  color: #b2b8c2;
+  font-size: 26rpx;
+}
+
+/* 顶部提示横幅 */
+.notice-banner {
+  background-color: #eef7f2;
+  border: 1rpx solid #cbead8;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.notice-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #067d3d;
+  margin-bottom: 8rpx;
+}
+
+.notice-desc {
+  font-size: 24rpx;
+  color: #3a5a49;
+  line-height: 1.55;
+}
+
+/* 通用卡片 */
+.card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(15, 23, 42, 0.04);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.card-subtitle {
+  font-size: 22rpx;
+  color: #8f959e;
+}
+
+/* 表单项 */
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333840;
+}
+
+.required {
+  color: #fa5151;
+}
+
+.clear-link {
+  font-size: 24rpx;
+  color: #576b95;
+  padding: 4rpx 8rpx;
+}
+
+.input-wrap {
+  background-color: #f7f8fa;
+  border: 1rpx solid #e5e6eb;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.input {
+  width: 100%;
+  font-size: 26rpx;
+  color: #1f2329;
+  min-height: 40rpx;
+}
+
+.textarea-wrap {
+  background-color: #f7f8fa;
+  border: 1rpx solid #e5e6eb;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 110rpx;
+  font-size: 25rpx;
+  color: #1f2329;
+  line-height: 1.5;
+}
+
+/* 版本分段选择器 */
+.segmented {
+  display: flex;
+  gap: 14rpx;
+}
+
+.seg-item {
+  flex: 1;
+  background-color: #f7f8fa;
+  border: 1rpx solid #e5e6eb;
+  border-radius: 12rpx;
+  padding: 14rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.seg-item-active {
+  background-color: #eef9f2;
+  border-color: #07c160;
+}
+
+.seg-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1f2329;
+}
+
+.seg-item-active .seg-label {
+  color: #07c160;
+}
+
+.seg-code {
+  font-size: 20rpx;
+  color: #8f959e;
+  margin-top: 2rpx;
+}
+
+.seg-item-active .seg-code {
+  color: #06a350;
+}
+
+/* 按钮组 */
+.btn-group {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.btn-primary {
+  flex: 2;
+  background-color: #07c160;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 12rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0;
+  border: none;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-secondary {
+  flex: 1;
+  background-color: #f2f3f5;
+  color: #4e5969;
+  font-size: 28rpx;
+  font-weight: 500;
+  border-radius: 12rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0;
+  border: none;
+}
+
+/* 结果状态卡片 */
+.status-card .card-header {
+  margin-bottom: 14rpx;
+}
+
+.status-badge {
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.badge-success {
+  background-color: #e8f8ef;
+  color: #07c160;
+}
+
+.badge-error {
+  background-color: #ffece8;
+  color: #f53f3f;
+}
+
+.status-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2329;
+  margin-bottom: 8rpx;
+}
+
+.status-detail {
+  background-color: #f7f8fa;
+  border-radius: 8rpx;
+  padding: 12rpx 16rpx;
+  font-size: 23rpx;
+  color: #4e5969;
+  word-break: break-all;
+  margin-bottom: 10rpx;
+}
+
+.status-hint {
+  font-size: 24rpx;
+  color: #86909c;
+  line-height: 1.5;
+}
+
+/* 历史记录 */
+.empty-history {
+  font-size: 25rpx;
+  color: #8f959e;
+  text-align: center;
+  padding: 24rpx 0 8rpx;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.history-item {
+  background-color: #f7f8fa;
+  border: 1rpx solid #edf0f5;
+  border-radius: 12rpx;
+  padding: 16rpx 18rpx;
+}
+
+.history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6rpx;
+}
+
+.history-appid {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.history-env {
+  font-size: 21rpx;
+  color: #07c160;
+  background-color: #e8f8ef;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+.history-path {
+  font-size: 23rpx;
+  color: #4e5969;
+  word-break: break-all;
+}
+
+.history-extra {
+  font-size: 22rpx;
+  color: #86909c;
+  margin-top: 4rpx;
+  word-break: break-all;
+}

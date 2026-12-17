@@ -1,0 +1,140 @@
+<view class="container">
+  <!-- 顶部提示横幅 -->
+  <view class="notice-banner">
+    <view class="notice-title">本地学习与跨小程序跳转调试</view>
+    <view class="notice-desc">
+      用于测试 wx.navigateToMiniProgram 参数传递与路由跳转。PC 开发者工具模拟器不会真正打开其他小程序，请点击右上角「预览」或「真机调试」用手机微信扫码体验真实跳转。
+    </view>
+  </view>
+
+  <!-- 跳转参数表单卡片 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">跳转参数配置</text>
+      <text class="card-subtitle">AppID 必填，其余按需填写</text>
+    </view>
+
+    <!-- AppID -->
+    <view class="form-item">
+      <view class="label-row">
+        <text class="label">目标 AppID <text class="required">*</text></text>
+        <text wx:if="{{appId}}" class="clear-link" bindtap="onClearAppId">清除</text>
+      </view>
+      <view class="input-wrap">
+        <input
+          class="input mono"
+          value="{{appId}}"
+          placeholder="例如：wx1234567890abcdef"
+          placeholder-class="placeholder"
+          maxlength="32"
+          bindinput="onAppIdInput"
+        />
+      </view>
+    </view>
+
+    <!-- path -->
+    <view class="form-item">
+      <view class="label-row">
+        <text class="label">目标页面路径（path）</text>
+      </view>
+      <view class="input-wrap">
+        <input
+          class="input mono"
+          value="{{path}}"
+          placeholder="留空默认跳首页，如 pages/index/index?a=1"
+          placeholder-class="placeholder"
+          bindinput="onPathInput"
+        />
+      </view>
+    </view>
+
+    <!-- envVersion -->
+    <view class="form-item">
+      <view class="label-row">
+        <text class="label">打开版本（envVersion）</text>
+      </view>
+      <view class="segmented">
+        <view
+          wx:for="{{envOptions}}"
+          wx:key="value"
+          class="seg-item {{envVersion === item.value ? 'seg-item-active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectEnv"
+        >
+          <text class="seg-label">{{item.label}}</text>
+          <text class="seg-code">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- extraData -->
+    <view class="form-item">
+      <view class="label-row">
+        <text class="label">携带数据（extraData）</text>
+      </view>
+      <view class="textarea-wrap">
+        <textarea
+          class="textarea mono"
+          value="{{extraDataText}}"
+          placeholder="可选，JSON 对象，如 {&quot;from&quot;:&quot;debug&quot;}"
+          placeholder-class="placeholder"
+          auto-height
+          maxlength="2000"
+          bindinput="onExtraDataInput"
+        />
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="btn-group">
+      <button class="btn-primary" bindtap="handleJump">发起跳转</button>
+      <button class="btn-secondary" bindtap="handleReset">清空输入</button>
+    </view>
+  </view>
+
+  <!-- 回调结果卡片 -->
+  <view wx:if="{{statusType}}" class="card status-card">
+    <view class="card-header">
+      <text class="card-title">调用结果</text>
+      <text class="status-badge {{statusType === 'success' ? 'badge-success' : 'badge-error'}}">
+        {{statusType === 'success' ? 'SUCCESS' : 'FAIL'}}
+      </text>
+    </view>
+    <view class="status-title">{{statusTitle}}</view>
+    <view wx:if="{{statusDetail}}" class="status-detail mono">{{statusDetail}}</view>
+    <view wx:if="{{statusHint}}" class="status-hint">{{statusHint}}</view>
+  </view>
+
+  <!-- 最近跳转历史卡片 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">最近记录（{{historyList.length}}/10）</text>
+      <text wx:if="{{historyList.length > 0}}" class="clear-link" bindtap="onClearHistory">清空历史</text>
+    </view>
+
+    <view wx:if="{{historyList.length === 0}}" class="empty-history">
+      暂无成功跳转记录，成功调用后会自动保存在本地。
+    </view>
+
+    <view wx:else class="history-list">
+      <view
+        wx:for="{{historyList}}"
+        wx:key="key"
+        class="history-item"
+        data-index="{{index}}"
+        bindtap="onSelectHistory"
+      >
+        <view class="history-top">
+          <text class="history-appid mono">{{item.appId}}</text>
+          <text class="history-env">{{item.envVersion}}</text>
+        </view>
+        <view class="history-path mono">
+          {{item.path ? item.path : '（默认首页）'}}
+        </view>
+        <view wx:if="{{item.extraDataText}}" class="history-extra mono">
+          extraData: {{item.extraDataText}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
